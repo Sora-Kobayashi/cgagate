@@ -1,0 +1,20 @@
+[package]
+name = "cgagate"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rsa = "0.9"
+rand = "0.8"
+socket2 = "0.5"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# without this, RSA 2048 key generation takes minutes in debug builds
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+strip = true
+lto = true
